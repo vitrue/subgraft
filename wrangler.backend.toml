@@ -1,0 +1,24 @@
+name = "subgraft-backend"
+main = "workers.backend.js"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[placement]
+mode = "smart"
+
+[build]
+command = "node src/scripts/prepare-worker.mjs"
+
+[vars]
+SUBGRAFT_PUBLIC = "0"
+SUBGRAFT_ALLOWED_ORIGINS = "*"
+
+[observability]
+enabled = false
+
+[triggers]
+crons = ["0 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "subgraft"
